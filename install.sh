@@ -3,7 +3,7 @@
 
 set -e
 
-REPO_URL="https://raw.githubusercontent.com/zhiganov/claude-living-structure/main"
+REPO_URL="https://raw.githubusercontent.com/zhiganov/claude-living-structure/master"
 CLAUDE_DIR="$HOME/.claude"
 
 echo "Installing claude-living-structure..."

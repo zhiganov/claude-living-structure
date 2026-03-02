@@ -39,13 +39,13 @@ The properties are also *transformations* — active operations you apply repeat
 ### Quick Install (bash)
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/zhiganov/claude-living-structure/main/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/zhiganov/claude-living-structure/master/install.sh | bash
 ```
 
 ### Quick Install (PowerShell)
 
 ```powershell
-irm https://raw.githubusercontent.com/zhiganov/claude-living-structure/main/install.ps1 | iex
+irm https://raw.githubusercontent.com/zhiganov/claude-living-structure/master/install.ps1 | iex
 ```
 
 ### Manual

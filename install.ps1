@@ -2,7 +2,7 @@
 
 $ErrorActionPreference = "Stop"
 
-$RepoUrl = "https://raw.githubusercontent.com/zhiganov/claude-living-structure/main"
+$RepoUrl = "https://raw.githubusercontent.com/zhiganov/claude-living-structure/master"
 $ClaudeDir = "$env:USERPROFILE\.claude"
 
 Write-Host "Installing claude-living-structure..."
