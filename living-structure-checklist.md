@@ -1,17 +1,10 @@
 # Living Structure Checklist
 
-Based on Christopher Alexander's "15 Properties of Living Structure" from *The Nature of Order* (2002-2005) and *The Battle for the Life and Beauty of the Earth* (2012), interpreted for software systems.
+Based on Christopher Alexander's 15 Properties of Living Structure from *The Nature of Order* (2002-2005).
 
-Primary sources:
-- Christopher Alexander, *The Nature of Order*, Vol. 1: *The Phenomenon of Life*
-- Christopher Alexander, *The Battle for the Life and Beauty of the Earth* — properties as generative transformations
-- Nikos Salingaros, *Algorithmic Sustainable Design* — ch. 11 of *Architecture's New Scientific Foundations*
-- Ben Christel, "Christopher Alexander's Fifteen Properties of Living Structure in Software" (2024)
+Each property is both a diagnostic question ("does this system have it?") and a generative transformation ("apply this to improve it"). Items are scored: `[x]` present, `[~]` partial, `[ ]` missing, `[n/a]` not applicable.
 
-Each item is scored: `[x]` present, `[~]` partial, `[ ]` missing, `[n/a]` not applicable.
-Properties can be audited independently via `--focus <property>`.
-
-**Key framing:** Alexander described these not just as properties to observe, but as *transformations* — active operations you apply repeatedly to generate living structure. Each property is both a diagnostic question ("does this code have it?") and a generative action ("apply this to improve it"). The audit scores current state; the Growth Areas section suggests which transformations to apply next.
+Use the domain-specific questions relevant to what you're evaluating. Skip domains that don't apply.
 
 ---
 
@@ -19,160 +12,368 @@ Properties can be audited independently via `--focus <property>`.
 
 Centers exist at many sizes, with smooth transitions between adjacent levels.
 
-- [ ] **Multiple levels of abstraction** — code is organized into at least 4-5 distinct levels (tokens → expressions → functions → modules → layers → services)
-- [ ] **Smooth size ratios** — adjacent levels differ by roughly 2:1 to 5:1 (e.g., functions have ~5-15 lines, classes have ~5-15 methods, modules have ~5-15 files)
-- [ ] **No missing levels** — no jarring jumps from very small to very large centers (e.g., 500-line functions that skip the intermediate "paragraph" level)
-- [ ] **Power-law distribution** — many small centers, fewer large ones (more helper functions than god objects)
-- [ ] **Small centers are present** — the smallest meaningful units (well-named variables, focused expressions) are given attention, not neglected
-- [ ] **Organizational levels of scale** — team structure has smooth gradations (individual → pair → team → department), not just "person" and "company"
+**In software:**
+- [ ] Multiple levels of abstraction (tokens → functions → modules → layers → services)
+- [ ] Smooth size ratios between adjacent levels (~2:1 to 5:1)
+- [ ] No missing levels (no 500-line functions skipping intermediate structure)
+- [ ] Many small centers, fewer large ones
+
+**In UI:**
+- [ ] Visual hierarchy with clear size relationships (headings → sections → cards → details)
+- [ ] Spacing scale is consistent (4px, 8px, 16px, 32px — not random values)
+- [ ] Interactive elements exist at multiple scales (page actions → section actions → inline actions)
+- [ ] Information density varies smoothly from overview to detail
+
+**In governance:**
+- [ ] Decision-making exists at multiple levels (individual → team → org → community)
+- [ ] Smooth delegation between levels — no jarring jumps from "everyone decides" to "one person decides"
+- [ ] Feedback loops at each level
+
+**In community:**
+- [ ] Groups at multiple scales (pairs → small groups → working groups → full community)
+- [ ] Newcomers can participate at small scale before taking on larger roles
 
 ## 2. Strong Centers (`centers`)
 
-The system has clear cores — parts that everything else orbits and supports. This is the *master property*: it strengthens centers by calling on any combination of the other 14 properties.
+Clear cores that orient everything else. The master property.
 
-- [ ] **Identifiable core concept** — a new team member could be told "the first thing to know about this system is X" and X would orient them
-- [ ] **Domain model as center** — the core business logic/domain model is prominent, not buried under infrastructure
-- [ ] **Centers support each other** — subordinate components clearly serve the strong center (e.g., API routes serve the domain, not the other way around)
-- [ ] **Rock-solid core** — the strong center is precision-engineered, well-tested, and stable; roughness is tolerated at the edges, not the center
-- [ ] **Navigability from center** — you can orient yourself relative to the strong center when lost in the codebase
-- [ ] **Centers at every scale** — not just one "core" for the whole system, but strong centers within each module, each class, each function
-- [ ] **Team has a center** — there is a clear point of contact, a lead or anchor who provides continuity and orientation
+**In software:**
+- [ ] A new team member could be told "the first thing to know is X" and X would orient them
+- [ ] Core domain logic is prominent, not buried under infrastructure
+- [ ] Strong centers at every scale (system, module, class, function)
+
+**In UI:**
+- [ ] Each page/view has a clear primary action or focal point
+- [ ] The most important information is the most visually prominent
+- [ ] Navigation guides users toward core functionality, not peripheral features
+
+**In governance:**
+- [ ] Clear purpose statement that orients all decisions
+- [ ] Core principles that people reference when disagreeing
+- [ ] Decision-making authority is clear and anchored
+
+**In community:**
+- [ ] Shared identity or mission that members rally around
+- [ ] Key rituals or gatherings that anchor the community
+- [ ] Points of contact that newcomers find naturally
 
 ## 3. Boundaries (`boundaries`)
 
-Thick, well-defined boundaries protect centers and mediate between inside and outside. Boundaries should be substantial enough to contain their own internal structure — roughly 25-50% the size of the center they protect.
+Thick, well-defined edges that protect centers and mediate inside/outside.
 
-- [ ] **Parsing at the boundary** — inputs are validated and parsed into structured types at system edges, not deep inside business logic
-- [ ] **Serialization at the boundary** — output formatting (JSON, HTML, etc.) happens at the edges, not mixed into core logic
-- [ ] **Error handling at the boundary** — errors from external systems are caught and translated at the boundary, keeping the core clean
-- [ ] **Proportional thickness** — boundary code (parsers, adapters, API layers) is proportional to what it protects — not a thin one-line wrapper, but substantial enough to have its own internal structure
-- [ ] **APIs as explicit boundaries** — interfaces between modules/services are explicitly defined, not accidentally coupled through shared internals
-- [ ] **Boundaries have their own centers** — boundary layers are well-organized internally (e.g., a validation layer has its own clear structure), not a dumping ground
-- [ ] **Team boundaries are clear** — responsibilities between roles (PM, design, engineering) have explicit boundaries with defined handoff points
+**In software:**
+- [ ] Inputs validated and parsed at system edges, not deep inside
+- [ ] Error handling at boundaries keeps the core clean
+- [ ] APIs as explicit interfaces between modules
+- [ ] Boundaries are substantial (not thin wrappers) with their own internal structure
+
+**In UI:**
+- [ ] Clear visual separation between sections (cards, dividers, whitespace)
+- [ ] Modal/dialog boundaries clearly distinguish context from content
+- [ ] Form validation provides clear feedback at input boundaries
+
+**In governance:**
+- [ ] Clear scope definitions — what this body can and cannot decide
+- [ ] Explicit handoff points between roles and stages
+- [ ] Process boundaries (proposal → discussion → decision → implementation) are well-defined
+
+**In community:**
+- [ ] Membership boundaries are clear but permeable (how to join, what members do)
+- [ ] Code of conduct defines behavioral boundaries
+- [ ] Space boundaries (public vs member-only channels)
 
 ## 4. Alternating Repetition (`alternation`)
 
-Dual structures repeat and alternate throughout the system, each strengthening the other.
+Dual structures repeat and alternate, each strengthening the other.
 
-- [ ] **Data and code alternate coherently** — data structures are as well-designed as the functions that process them; neither is neglected
-- [ ] **Tests and production code alternate** — test code and implementation are both coherent, intelligible entities in their own right
-- [ ] **Structure and behavior co-evolve** — refactoring and feature work alternate in a healthy rhythm, not segregated into separate phases
-- [ ] **Input and output cycles** — the system has clear rhythms of reading/writing, request/response, or gather/compute/emit
-- [ ] **Work-life rhythm** — development has a sustainable cadence with clear on/off boundaries, not constant crunch or constant drift
+**In software:**
+- [ ] Data and code alternate coherently — both are well-designed
+- [ ] Tests and production code are both coherent entities
+- [ ] Structure and behavior co-evolve in healthy rhythm
+
+**In UI:**
+- [ ] Content and action alternate — read, then act, then read
+- [ ] Dense and sparse areas alternate — not uniformly packed or empty
+- [ ] List items alternate visual weight (headers vs content)
+
+**In governance:**
+- [ ] Deliberation and decision alternate — not all talk, not all decree
+- [ ] Planning and execution alternate at sustainable rhythm
+- [ ] Individual reflection and group discussion alternate
+
+**In community:**
+- [ ] Online and offline interaction alternate
+- [ ] Work and social activities alternate
+- [ ] Giving and receiving alternate among members
 
 ## 5. Positive Space (`positive`)
 
-Every part — foreground and background — is coherent and purposeful, not leftover scraps.
+Every part — foreground and background — is coherent and purposeful.
 
-- [ ] **Functions are self-contained** — each function makes sense in isolation, without needing to know its callers to understand it
-- [ ] **No idea fragments** — there are no functions that only make sense in the context of a single caller (negatively-shaped code)
-- [ ] **Background code is positive** — utility functions, helpers, and infrastructure code are coherent abstractions, not random grab-bags
-- [ ] **Interstitial code is shaped** — the code *between* major features (glue code, middleware, config) has its own coherent form, not just whatever fell out of connecting things together
-- [ ] **Consistent abstraction levels** — each center operates at a single level of abstraction (file I/O code doesn't mix with domain logic)
-- [ ] **Reusable by nature** — positively-shaped code feels like it could be part of the language or standard library
-- [ ] **Easy to test in isolation** — because centers are coherent, unit testing feels natural, not forced
+**In software:**
+- [ ] Functions make sense in isolation, not just as fragments of callers
+- [ ] Utility/helper code is coherent, not a random grab-bag
+- [ ] Glue code has its own clear form
+
+**In UI:**
+- [ ] Empty states are designed, not just "no data" text
+- [ ] Background areas are intentional (whitespace, subtle patterns), not leftover
+- [ ] Every screen state (loading, empty, error, populated) is deliberately designed
+
+**In governance:**
+- [ ] Non-decision time is productive (information gathering, relationship building)
+- [ ] Supporting roles (facilitators, note-takers) have meaningful scope
+- [ ] Process between decisions is structured, not dead time
+
+**In community:**
+- [ ] Spaces between events are active (async channels, shared resources)
+- [ ] Peripheral members have meaningful ways to participate
+- [ ] The community's "background" (documentation, archives) is maintained
 
 ## 6. Good Shape (`shape`)
 
-Centers are built from elementary, well-understood forms that compose beautifully.
+Simple parts compose into elegant wholes.
 
-- [ ] **Composed from simple parts** — complex behavior emerges from composition of simple, well-understood functions/types
-- [ ] **Recursive good shape** — the elements of good shapes are themselves good shapes, all the way down
-- [ ] **Code reads like the problem** — the solution feels like the language was made for the problem (Ward Cunningham's criterion)
-- [ ] **Elegant composition** — chains of operations read naturally and do exactly what you'd expect
-- [ ] **Minimal machinery** — the solution accomplishes its goal with surprisingly little code, without feeling compressed or obscure
+**In software:**
+- [ ] Complex behavior emerges from composition of simple functions/types
+- [ ] Code reads like the problem — the language fits
+- [ ] Minimal machinery — surprisingly little code for what it accomplishes
+
+**In UI:**
+- [ ] Components are simple but combine into rich interfaces
+- [ ] Consistent component vocabulary across the app
+- [ ] Forms, cards, and lists feel like natural expressions of the data
+
+**In governance:**
+- [ ] Simple rules produce sophisticated outcomes
+- [ ] Process steps compose naturally without excessive coordination
+- [ ] Roles combine flexibly for different situations
+
+**In community:**
+- [ ] Simple rituals create rich social dynamics
+- [ ] Easy-to-explain norms produce complex emergent behavior
 
 ## 7. Local Symmetries (`symmetry`)
 
-Similar things look similar; differences are meaningful, not accidental.
+Similar things look similar. Differences are meaningful, not accidental.
 
-- [ ] **Similar behaviors have similar structure** — analogous operations are coded analogously (e.g., CRUD operations share consistent patterns)
-- [ ] **Symmetrical branching** — if/else branches, switch cases, and pattern matches make their symmetry explicit
-- [ ] **Meaningful asymmetry** — when code breaks symmetry, the reason is evident (adaptation to a genuine difference, not accidental inconsistency)
-- [ ] **Templates and conventions** — repeating patterns (route handlers, test cases, data transformations) follow a recognizable template
-- [ ] **Differences stand out** — because similar things look similar, the important differences are immediately visible
+**In software:**
+- [ ] Analogous operations have analogous structure (CRUD, handlers, tests)
+- [ ] When code breaks symmetry, the reason is evident
+- [ ] Meaningful differences are immediately visible because similar things are consistent
+
+**In UI:**
+- [ ] Similar actions use the same component patterns
+- [ ] Card layouts, button styles, and form patterns are consistent
+- [ ] Breaking visual consistency signals genuine difference, not carelessness
+
+**In governance:**
+- [ ] Similar decisions follow similar processes
+- [ ] Different treatment of different cases is explicit and justified
+- [ ] Roles with similar scope have similar authority
+
+**In community:**
+- [ ] Members at similar levels have similar privileges
+- [ ] Events of similar types follow similar formats
+- [ ] Exceptions are explicit and explained
 
 ## 8. Deep Interlock and Ambiguity (`interlock`)
 
-Centers hook into each other at their boundaries; hierarchy is flexible, not rigid.
+Centers hook into each other at boundaries. Hierarchy is flexible, not rigid.
 
-- [ ] **Inversion of control** — higher-order functions, callbacks, and dependency injection let centers collaborate without tight coupling
-- [ ] **Shared interfaces** — intermediate types/interfaces serve both producers and consumers, belonging fully to neither
-- [ ] **Multiple valid perspectives** — the system can be understood through different lenses (by feature, by layer, by data flow) without contradiction
-- [ ] **Cross-functional teams** — people belong to multiple organizational centers simultaneously (team + discipline + project)
-- [ ] **Composable building blocks** — components interlock through well-defined protocols, enabling flexible recombination
+**In software:**
+- [ ] Higher-order functions, callbacks, and DI let centers collaborate loosely
+- [ ] Shared interfaces serve both producers and consumers
+- [ ] Multiple valid perspectives on the system (by feature, by layer, by flow)
+
+**In UI:**
+- [ ] Components share state meaningfully (not just prop drilling)
+- [ ] Navigation allows multiple paths to the same content
+- [ ] Features cross-reference each other naturally
+
+**In governance:**
+- [ ] Cross-functional teams — people belong to multiple groups
+- [ ] Decisions consider multiple stakeholder perspectives
+- [ ] Authority overlaps productively rather than creating turf wars
+
+**In community:**
+- [ ] Members participate in multiple sub-groups
+- [ ] Events serve multiple purposes (social + productive)
+- [ ] Roles are flexible rather than rigidly assigned
 
 ## 9. Contrast (`contrast`)
 
-Distinct parts are clearly differentiated; you can tell at a glance what type of thing you're looking at.
+Distinct parts are clearly differentiated at a glance.
 
-- [ ] **Concern separation is visible** — UI code looks different from database code looks different from business logic; the "squint test" passes
-- [ ] **Clear architectural layers** — the system has distinct regions with different character (not a uniform mishmash of SQL, HTML, and logic)
-- [ ] **Contrast without violence** — separation feels natural and incremental (like stone walls in a field), not imposed by rigid ideology
-- [ ] **Roles are distinct** — team roles (PM, designer, engineer) have clearly different responsibilities that complement each other
-- [ ] **Read vs. write paths differ** — query and command paths are appropriately differentiated (when the domain warrants it)
+**In software:**
+- [ ] UI code looks different from database code looks different from business logic
+- [ ] Clear architectural layers with different character
+- [ ] Read vs write paths are appropriately differentiated
+
+**In UI:**
+- [ ] Primary actions are visually distinct from secondary ones
+- [ ] Active/selected states are clearly different from inactive
+- [ ] Different content types (text, data, media) have distinct visual treatment
+
+**In governance:**
+- [ ] Decision vs discussion phases are clearly marked
+- [ ] Binding decisions vs advisory recommendations are distinguished
+- [ ] Roles have clearly different responsibilities
+
+**In community:**
+- [ ] Events, channels, and spaces have distinct character
+- [ ] Newcomer experience is clearly different from veteran experience (intentionally)
 
 ## 10. Gradients (`gradients`)
 
-Controlled transitions replace sharp jumps; centers adapt to varying forces across space.
+Controlled transitions replace sharp jumps.
 
-- [ ] **Public-to-private gradient** — modules expose public interface first, with implementation details arranged from high-level to low-level
-- [ ] **File reading gradient** — files are organized so the most important/commonly-sought information is near the top
-- [ ] **Test case gradient** — tests are arranged from happy path to edge cases to error cases, reflecting priority
-- [ ] **Complexity gradient** — the system gets progressively more detailed as you move from outer layers inward
-- [ ] **Project lifecycle gradient** — development naturally transitions through phases (research → design → build → stabilize) without sharp handoffs
+**In software:**
+- [ ] Public-to-private gradient in modules (interface first, details deeper)
+- [ ] Files organized with most important info near top
+- [ ] Complexity increases gradually as you go deeper
+
+**In UI:**
+- [ ] Progressive disclosure — simple first, details on demand
+- [ ] Onboarding guides users from simple to advanced features gradually
+- [ ] Color/density gradients guide attention naturally
+
+**In governance:**
+- [ ] Participation levels from observer → contributor → decision-maker
+- [ ] Proposal maturity gradients (idea → draft → reviewed → approved)
+- [ ] Accountability increases gradually with authority
+
+**In community:**
+- [ ] Onboarding is gradual — lurk → participate → contribute → lead
+- [ ] Trust is built incrementally, not granted or denied in bulk
+- [ ] Commitment levels form a spectrum, not a binary
 
 ## 11. Roughness (`roughness`)
 
-Precise adaptation to real forces, even when it means relaxing artificial rules.
+Pragmatic adaptation over artificial perfection.
 
-- [ ] **Pragmatic approximations** — "good enough" solutions are used where exactness doesn't matter (caching, heuristics, simple algorithms)
-- [ ] **Rules relaxed for readability** — formatting rules (line length, etc.) are relaxed when strict compliance hurts local symmetry or clarity
-- [ ] **No artificial perfection** — the code doesn't strain for an idealized pattern when a simpler, slightly irregular approach works better
-- [ ] **Handmade quality** — individual centers show signs of being shaped by a thinking person, not stamped out by a template
-- [ ] **Context-sensitive decisions** — similar problems are solved differently when context warrants it, rather than forcing uniformity
-- [ ] **Imperfection is honest** — TODOs, rough edges, and known limitations are acknowledged rather than papered over with false elegance
+**In software:**
+- [ ] "Good enough" solutions where exactness doesn't matter
+- [ ] Rules relaxed for readability when strict compliance hurts clarity
+- [ ] TODOs and known limitations are acknowledged honestly
+
+**In UI:**
+- [ ] Real user workflows are accommodated, even when they break the "ideal" flow
+- [ ] Edge cases are handled practically, not hidden
+- [ ] The UI adapts to content variation (long names, missing data) without breaking
+
+**In governance:**
+- [ ] Process adapts to circumstances rather than rigidly following procedure
+- [ ] Exceptions are allowed with justification
+- [ ] Perfect isn't required — "good enough to act on" is sufficient
+
+**In community:**
+- [ ] Rules are guidelines, not straitjackets
+- [ ] Members are human — mistakes are tolerated
+- [ ] The community has character and quirks, not corporate polish
 
 ## 12. Echoes (`echoes`)
 
-Recurring structural themes appear at different scales and in different parts of the system.
+Recurring structural themes across scales and parts.
 
-- [ ] **Consistent idioms** — the same patterns (error handling, data transformation, state management) recur throughout the codebase
-- [ ] **Cross-scale echoes** — patterns at one level echo at other levels (e.g., message-passing between objects echoes API calls between services)
-- [ ] **Familiar foundations** — the system uses well-known patterns (ETL, pub/sub, pipeline, actor) rather than inventing novel structures unnecessarily
-- [ ] **Team echoes code** — organizational structure echoes the software architecture (Conway's Law, consciously applied)
-- [ ] **Design vocabulary** — the team has shared language for recurring patterns, making design discussions efficient
+**In software:**
+- [ ] Consistent idioms throughout (error handling, data transformation, state management)
+- [ ] Patterns at one level echo at others (message-passing echoes API calls)
+- [ ] Team has shared vocabulary for recurring patterns
+
+**In UI:**
+- [ ] Design tokens (colors, spacing, radii) repeat consistently
+- [ ] Interaction patterns recur (swipe, tap, long-press mean the same everywhere)
+- [ ] Component patterns echo at different scales (card → section → page share structure)
+
+**In governance:**
+- [ ] Decision-making patterns echo across levels (team decisions mirror org decisions)
+- [ ] Communication patterns are consistent (same update format everywhere)
+- [ ] Values echo in policies, which echo in daily practice
+
+**In community:**
+- [ ] Communication norms are consistent across channels
+- [ ] Welcoming patterns repeat for every newcomer
+- [ ] Core values echo in events, docs, conversations
 
 ## 13. The Void (`void`)
 
-Quiet, empty spaces exist that allow life to bloom within them. At the core of any serious center there should be some undisturbed area which lacks busyness — you cannot fill everything with detail.
+Quiet spaces that allow life to bloom. Not everything is busy.
 
-- [ ] **Stable platforms** — the system builds on stable, slow-changing foundations (languages, frameworks, protocols) that create space for application-level innovation
-- [ ] **Breathing room in code** — blank lines, clear section breaks, and whitespace give the eye places to rest
-- [ ] **Unopinionated core** — the central abstractions don't over-constrain; they leave room for varied use cases
-- [ ] **Quiet-to-busy ratio** — the system has a healthy balance between stable/quiet code (frameworks, protocols, config) and dense/active code (features, business logic) — not everything is equally busy
-- [ ] **Slack in the schedule** — the development process has room for exploration, refactoring, and responding to the unexpected
-- [ ] **Empty extensibility** — the architecture has natural extension points that invite future growth without requiring it
+**In software:**
+- [ ] Stable, slow-changing foundations create space for innovation above
+- [ ] Breathing room in code — whitespace, clear sections
+- [ ] Core abstractions don't over-constrain; they leave room for varied use
+
+**In UI:**
+- [ ] Generous whitespace — not everything competes for attention
+- [ ] Pages have clear quiet areas that rest the eye
+- [ ] Dashboard isn't maximally packed — empty space is designed
+
+**In governance:**
+- [ ] Slack in the process — not every minute is agenda'd
+- [ ] Space for dissent, reflection, and changing your mind
+- [ ] Not every topic needs a decision — some just need airing
+
+**In community:**
+- [ ] Low-pressure spaces alongside high-energy ones
+- [ ] Permission to not participate in everything
+- [ ] Archives and knowledge bases that sit quietly until needed
 
 ## 14. Simplicity and Inner Calm (`calm`)
 
-The whole feels effortless, unhurried, and precisely adapted — complex but coherent.
+Complex but coherent. Effortless-feeling precision.
 
-- [ ] **No unnecessary complexity** — every piece of complexity serves a real purpose; there is no accidental complexity or over-engineering
-- [ ] **Working with the grain** — solutions follow the natural contours of the problem, like a knife finding the joints in the meat
-- [ ] **No firefighting culture** — the development process is calm and predictable, not a constant state of emergency
-- [ ] **Obvious in retrospect** — good solutions feel so natural that they seem like they must have always existed
-- [ ] **No contortions** — the code doesn't twist itself into knots to satisfy an abstraction or pattern that doesn't fit
-- [ ] **Effortless reading** — you can read the code from top to bottom and it tells a clear story, without jumping around
+**In software:**
+- [ ] No unnecessary complexity — every piece serves a real purpose
+- [ ] Solutions follow the natural contours of the problem
+- [ ] Code reads as a clear story from top to bottom
+
+**In UI:**
+- [ ] Interface feels unhurried — no cognitive overload
+- [ ] Features are discoverable without being overwhelming
+- [ ] The most common tasks feel effortless
+
+**In governance:**
+- [ ] Process is proportional to stakes — lightweight for small decisions, thorough for big ones
+- [ ] Rules are few but sufficient
+- [ ] Meetings end on time without feeling rushed
+
+**In community:**
+- [ ] Culture is welcoming without being performative
+- [ ] Communication is clear without being bureaucratic
+- [ ] The community feels like it runs itself
 
 ## 15. Not-Separateness (`fit`)
 
-The system is deeply adapted to its context — users, tools, environment — and doesn't call attention to itself. Where boundaries are too sharp, chains of intermediate structures should cross them, creating softer, more permeable edges.
+Deeply adapted to context. Doesn't call attention to itself.
 
-- [ ] **Adapted to users' real workflows** — the system fits naturally into how people actually work, not how designers imagine they should work
-- [ ] **Adapted to developers' tools** — code conventions account for the editors, debuggers, and review tools the team actually uses
-- [ ] **Adapted to the ecosystem** — the system follows platform conventions, uses standard protocols, and plays well with adjacent tools
-- [ ] **Bridging across hard edges** — where the system meets the outside world (APIs, CLI, config files), there are chains of intermediate structures that ease the transition rather than an abrupt boundary
-- [ ] **Incremental adaptation** — the system evolves through many small adjustments based on real feedback, not big redesigns from scratch
-- [ ] **Invisible when working well** — users don't notice the system when it's working; it feels like a natural extension of their workflow
-- [ ] **No showroom engineering** — design decisions optimize for long-term usability, not demo-day impressions or novelty
+**In software:**
+- [ ] Adapted to users' real workflows, not imagined ideal ones
+- [ ] Follows platform conventions and ecosystem norms
+- [ ] Evolves through many small adjustments based on real feedback
+
+**In UI:**
+- [ ] Feels native to the platform (web, mobile, desktop)
+- [ ] Users don't notice the interface when it's working — it's invisible
+- [ ] Design decisions optimize for long-term usability, not demo-day impressions
+
+**In governance:**
+- [ ] Process fits the culture, not imposed from outside
+- [ ] Governance evolves with the organization, not frozen in founding documents
+- [ ] People follow the process because it works, not because it's enforced
+
+**In community:**
+- [ ] The community fits its members' real lives and schedules
+- [ ] Norms evolved organically from actual interactions
+- [ ] The community feels like it belongs to its members, not to its organizers
+
+---
+
+## Sources
+
+- Christopher Alexander, *The Nature of Order*, Vol. 1: *The Phenomenon of Life* (2002)
+- Christopher Alexander, *The Battle for the Life and Beauty of the Earth* (2012)
+- Nikos Salingaros, *Algorithmic Sustainable Design* — ch. 11 of *Architecture's New Scientific Foundations*
+- Ben Christel, ["Christopher Alexander's Fifteen Properties of Living Structure in Software"](https://benchristel.neocities.org/posts/alexandrian-software/) (2024)
+- Richard Gabriel, *Patterns of Software: Tales from the Software Community* (1996)
